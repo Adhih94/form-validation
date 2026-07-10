@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="login.html">Login</a>
+
+    <form action="">
+        <input type="text" id="name" placeholder="Enter Your Name"><br>
+        <input type="email" id="email" placeholder="Enter Your Email"><br>
+        <input type="password" name="password" id="password" placeholder="Enter Your Password"><br>
+        <input type="password" id="confirmpassword" placeholder="Enter Your Confirm Password"><br>
+        <button type="submit" id="btn">register</button>
+    </form>
+
+    <script>
+        
+        const btn = document.getElementById("btn");
+
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let confirmpassword = document.getElementById("confirmpassword").value;
+            if (name.trim() === "" || email.trim() === "" || password.trim() === "" || confirmpassword.trim() === "") {
+                alert("All fields are required");
+                return;
+            }
+            if (!isNaN(name)) {
+                alert("Name must be a string");
+                return;
+            }
+            if (name.length < 3){
+                alert("Name must be at least 3 characters long");
+                return;
+            }
+            if (!/^[a-zA-Z0-9.]+@gmail\.com$/.test(email)) {
+                alert("Email is not valid");
+                return;
+            }
+            
+            if (password.length < 3) {
+                alert("Password must be at least 3 characters long");
+                return;
+            }
+            if (password !== confirmpassword) {
+                alert("Password and Confirm Password do not match");
+                return;
+            }
+
+            let arrUsers = localStorage.getItem("users") || "[]";
+            arrUsers = JSON.parse(arrUsers);
+
+            arrUsers.push({
+                name : name,
+                email : email,
+                password : password,
+                confirmpassword : confirmpassword
+            });
+
+            localStorage.setItem("users", JSON.stringify(arrUsers));
+            name = "";
+            email = "";
+            password = "";
+            confirmpassword = "";
+            alert("registration successful")
+            window.location.href='login.html'
+
+        
+        });
+       
+    </script>
+</body>
+</html>
